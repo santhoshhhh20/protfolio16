@@ -47,11 +47,11 @@ window.SITE_DATA = {
 
   about: {
     heading: "About me",
-    animatedText: "Hi, I'm Praveena S, a Computer Science student driven by curiosity and a passion for exploring technology. I enjoy understanding how software works behind the scenes, programming in C, C++ and Python, and exploring web development, data structures, databases, and Artificial Intelligence. Let's build something incredible together!",
+    animatedText: "Hi, I'm Praveena S, a Computer Science Engineering student driven by curiosity, innovation, and a passion for technology. I enjoy exploring the fundamentals of software development, strengthening my programming skills in C, C++, and Python, and expanding my knowledge of web development, data structures, databases, and Artificial Intelligence. I am passionate about solving problems, experimenting with emerging technologies, and transforming ideas into meaningful solutions. With a commitment to continuous learning and growth, I look forward to building impactful projects, embracing new challenges, and creating technology that makes a difference. Let's build something remarkable together!",
     paragraphs: [
-      "Hi, I'm Praveena S, a Computer Science student driven by curiosity and a passion for exploring technology. I am interested in understanding how software works behind the scenes and how logical thinking can turn complex problems into simple solutions.",
-      "My technical learning journey includes programming in C and Python, along with exploring web development, data structures, databases, and Artificial Intelligence. I particularly enjoy experimenting with code, understanding the logic behind different approaches, and challenging myself with new concepts.",
-      "I believe that becoming a good developer is not just about knowing programming languages, but about developing the ability to think creatively, adapt to new technologies, and continuously improve. I am currently focused on building a strong technical foundation and discovering the areas of Computer Science where I can make the greatest impact."
+      "Hi, I'm Praveena S, a Computer Science Engineering student driven by curiosity, innovation, and a passion for technology. I enjoy exploring the fundamentals of software development, strengthening my programming skills in C, C++, and Python, and expanding my knowledge of web development, data structures, databases, and Artificial Intelligence.",
+      "I am passionate about solving problems, experimenting with emerging technologies, and transforming ideas into meaningful solutions.",
+      "With a commitment to continuous learning and growth, I look forward to building impactful projects, embracing new challenges, and creating technology that makes a difference. Let's build something remarkable together!"
     ],
     ctaLabel: "Contact Me",
     ctaHref: "#contact"
@@ -135,11 +135,14 @@ window.SITE_DATA = {
 
   contactSection: {
     heading: "Contact",
-    intro: "Open to internships, collaborations, and conversations about software, problem solving, and AI."
+    to: "Praveena",
+    sentTitle: "Your letter is in the air",
+    placeholder: "Write anything — a hello, a collaboration, an idea…",
+    accent: "#C50337"
   },
 
   contact: {
-    email: "",        // TODO: add real email address (e.g. "you@example.com")
+    email: "pravixx08@gmail.com",
     github: "",       // TODO: add GitHub profile URL (e.g. "https://github.com/username")
     linkedin: "",     // TODO: add LinkedIn profile URL (e.g. "https://www.linkedin.com/in/username")
     formEndpoint: ""  // TODO: optional Formspree endpoint URL

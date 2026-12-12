@@ -33,10 +33,10 @@
     document.documentElement.classList.add('js');
   </script>
 
-  <!-- Google Fonts: Space Grotesk & Inter -->
+  <!-- Google Fonts: Space Grotesk, Inter & Caveat (for Paper Plane letter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/base.css">
@@ -281,7 +281,7 @@
             </h2>
 
             <p class="animated-text" id="animated-about-text" data-about-text>
-              Hi, I&apos;m Praveena S, a Computer Science student driven by curiosity and a passion for exploring technology. I enjoy understanding how software works behind the scenes, programming in C, C++ and Python, and exploring web development, data structures, databases, and Artificial Intelligence. Let&apos;s build something incredible together!
+              Hi, I&apos;m Praveena S, a Computer Science Engineering student driven by curiosity, innovation, and a passion for technology. I enjoy exploring the fundamentals of software development, strengthening my programming skills in C, C++, and Python, and expanding my knowledge of web development, data structures, databases, and Artificial Intelligence. I am passionate about solving problems, experimenting with emerging technologies, and transforming ideas into meaningful solutions. With a commitment to continuous learning and growth, I look forward to building impactful projects, embracing new challenges, and creating technology that makes a difference. Let&apos;s build something remarkable together!
             </p>
 
             <div data-fade data-delay="0.2" data-y="20">
@@ -354,110 +354,90 @@
           <div class="projects-stack" id="projects-stack" data-projects-stack></div>
         </section>
 
-        <!-- 6. ContactSection -->
+        <!-- 6. ContactSection (PaperPlane 3D Folding Letter Component) -->
         <section id="contact" class="contact-section" aria-labelledby="contact-heading">
           <div class="contact-container">
             <h2 id="contact-heading" class="hero-heading contact-heading" data-fade data-delay="0" data-y="40" data-contact-heading>
               Contact
             </h2>
 
-            <div class="contact-grid">
-              <div class="contact-info" data-fade data-delay="0.1" data-y="30">
-                <p class="contact-intro" data-contact-intro>
-                  Open to internships, collaborations, and conversations about software, problem solving, and AI.
-                </p>
-
-                <div class="contact-channels" data-contact-channels hidden>
-                  <div class="contact-email-wrap" data-contact-email-wrap hidden>
-                    <div class="contact-email-row">
-                      <a href="mailto:" class="contact-email-link" data-contact-email-link></a>
-                      <button type="button" class="live-project-btn" id="copy-email-btn" data-copy-email>
-                        Copy email
-                      </button>
-                    </div>
-                    <p class="contact-copy-status" id="copy-email-status" aria-live="polite"></p>
+            <div class="pp-root" id="paper-plane-root" data-fade data-delay="0.15" data-y="30">
+              <div class="pp-slot">
+                <form class="pp-paper" id="pp-form" aria-label="Letter to Praveena" novalidate>
+                  <div class="pp-meta">
+                    <span id="pp-to-meta">TO &middot; PRAVEENA</span>
+                    <br>
+                    <span id="pp-date"></span>
                   </div>
 
-                  <ul class="contact-socials" aria-label="Social links" data-contact-socials hidden>
-                    <li data-contact-github-wrap hidden>
-                      <a href="https://github.com" class="live-project-btn" target="_blank" rel="noopener noreferrer" data-contact-github-link>
-                        <span>GitHub</span>
-                        <span class="visually-hidden"> (opens in a new tab)</span>
-                      </a>
-                    </li>
-                    <li data-contact-linkedin-wrap hidden>
-                      <a href="https://www.linkedin.com" class="live-project-btn" target="_blank" rel="noopener noreferrer" data-contact-linkedin-link>
-                        <span>LinkedIn</span>
-                        <span class="visually-hidden"> (opens in a new tab)</span>
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="contact-card" data-fade data-delay="0.2" data-y="30">
-                <form class="contact-form" id="contact-form" action="#" method="post">
-                  <div class="contact-form__honeypot" aria-hidden="true">
-                    <label for="contact-company">Company</label>
-                    <input type="text" id="contact-company" name="_gotcha" tabindex="-1" autocomplete="off">
+                  <div class="pp-stamp" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M2 12.5L22 4l-6.5 17-4-7.5z"></path>
+                    </svg>
+                    <span>AIR MAIL</span>
                   </div>
 
-                  <div class="form-field">
-                    <label class="form-label" for="contact-name">Name *</label>
+                  <p class="pp-dear" id="pp-dear">Dear Praveena,</p>
+
+                  <textarea
+                    class="pp-msg"
+                    id="pp-message"
+                    aria-label="Your message"
+                    placeholder="Write anything — a hello, a collaboration, an idea…"
+                  ></textarea>
+
+                  <div class="pp-row">
                     <input
-                      class="form-control"
+                      class="pp-in"
+                      id="pp-name"
                       type="text"
-                      id="contact-name"
-                      name="name"
-                      autocomplete="name"
+                      aria-label="Your name"
                       placeholder="Your name"
-                      required
-                      minlength="2"
-                      aria-describedby="contact-name-error"
-                      aria-invalid="false"
+                      autocomplete="name"
                     >
-                    <p class="form-error" id="contact-name-error" aria-live="polite"></p>
-                  </div>
-
-                  <div class="form-field">
-                    <label class="form-label" for="contact-email">Email *</label>
                     <input
-                      class="form-control"
+                      class="pp-in"
+                      id="pp-email"
                       type="email"
-                      id="contact-email"
-                      name="email"
+                      aria-label="Your email"
+                      placeholder="you@email.com"
                       autocomplete="email"
-                      placeholder="you@example.com"
-                      required
-                      aria-describedby="contact-email-error"
-                      aria-invalid="false"
                     >
-                    <p class="form-error" id="contact-email-error" aria-live="polite"></p>
                   </div>
 
-                  <div class="form-field">
-                    <label class="form-label" for="contact-message">Message *</label>
-                    <textarea
-                      class="form-control"
-                      id="contact-message"
-                      name="message"
-                      placeholder="Tell me about what you're building or would like to explore..."
-                      required
-                      minlength="10"
-                      rows="5"
-                      aria-describedby="contact-message-error"
-                      aria-invalid="false"
-                    ></textarea>
-                    <p class="form-error" id="contact-message-error" aria-live="polite"></p>
-                  </div>
-
-                  <div class="contact-form__footer">
-                    <button type="submit" class="contact-btn contact-form__submit" id="contact-submit">
-                      <span data-submit-label>Send Message</span>
+                  <div class="pp-foot">
+                    <span class="pp-err" id="pp-err" role="alert"></span>
+                    <button type="submit" class="pp-send" id="pp-send">
+                      <span>Fold &amp; send</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2.5 11.5L21 3.5l-6 17-3.6-6.8z"></path>
+                        <path d="M11.4 13.7L21 3.5"></path>
+                      </svg>
                     </button>
-                    <p class="form-status" id="contact-form-status" role="status" aria-live="polite"></p>
                   </div>
                 </form>
+
+                <div class="pp-sent" id="pp-sent" role="status" hidden>
+                  <div class="pp-dots" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                  </div>
+                  <h3 id="pp-sent-title">Your letter is in the air</h3>
+                  <p id="pp-sent-sub">Praveena will read it soon.</p>
+                  <div class="pp-send-methods" id="pp-send-methods" hidden>
+                    <span class="pp-send-methods__label">Choose a send approach</span>
+                    <div class="pp-send-methods__btns">
+                      <a href="mailto:pravixx08@gmail.com" class="pp-method-btn pp-method-btn--primary" id="pp-open-mail">Open Mail App</a>
+                      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pravixx08@gmail.com" target="_blank" rel="noopener noreferrer" class="pp-method-btn" id="pp-open-gmail">
+                        <span>Open in Gmail</span>
+                        <span class="visually-hidden"> (opens in a new tab)</span>
+                      </a>
+                      <button type="button" class="pp-method-btn" id="pp-copy-msg">Copy Message</button>
+                    </div>
+                  </div>
+                  <button type="button" class="pp-again" id="pp-again">Write another</button>
+                </div>
               </div>
             </div>
           </div>

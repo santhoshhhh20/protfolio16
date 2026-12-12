@@ -807,11 +807,11 @@
 }
 
 /* --------------------------------------------------------------------------
-   6. Contact Section & Footer
+   6. Contact Section (PaperPlane 3D Folding Letter) & Footer
    -------------------------------------------------------------------------- */
 .contact-section {
   background: radial-gradient(ellipse 80% 55% at 50% 100%, rgba(197, 3, 55, 0.24) 0%, transparent 72%);
-  padding: 5rem 1.25rem 4.5rem;
+  padding: 5rem 1.25rem 5rem;
   border-top: 1px solid rgba(244, 239, 233, 0.12);
 }
 
@@ -833,147 +833,393 @@
   margin-bottom: 3rem;
 }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-}
-
-.contact-info {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.contact-intro {
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
-  line-height: 1.65;
-  color: #F4EFE9;
-  max-width: 42ch;
-}
-
-.contact-channels {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(244, 239, 233, 0.14);
-}
-
-.contact-channels[hidden],
-.contact-email-wrap[hidden],
-.contact-socials[hidden],
-[data-contact-github-wrap][hidden],
-[data-contact-linkedin-wrap][hidden],
 .footer-socials[hidden],
 [data-footer-github-wrap][hidden],
-[data-footer-linkedin-wrap][hidden] {
+[data-footer-linkedin-wrap][hidden],
+.pp-sent[hidden],
+.pp-send-methods[hidden] {
   display: none;
 }
 
-.contact-email-row {
+/* PaperPlane Letter Component */
+.pp-root {
+  --ac: #C50337;
+  width: 100%;
+  font-family: var(--font-body);
+  container-type: inline-size;
+}
+
+.pp-slot {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  min-height: 490px;
+  margin: 0 auto;
+  aspect-ratio: 440 / 560;
+}
+
+.pp-paper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 9% 9% 7%;
+  background-color: #fbf9f4;
+  color: #1d2433;
+  border-radius: 6px;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 28px 60px -24px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(244, 239, 233, 0.12);
+  background-image: repeating-linear-gradient(transparent 0 29px, rgba(60, 90, 160, 0.13) 29px 30px);
+  background-position: 0 calc(30% - 9px);
+  background-size: 100% 100%;
+}
+
+.pp-paper[data-hide] {
+  visibility: hidden;
+}
+
+.pp-paper[data-shake] {
+  animation: ppShake 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes ppShake {
+  20% {
+    transform: translateX(-8px) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateX(7px) rotate(0.5deg);
+  }
+  80% {
+    transform: translateX(-3px);
+  }
+}
+
+.pp-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(9px, 2.6cqw, 11.5px);
+  letter-spacing: 0.06em;
+  color: rgba(29, 36, 51, 0.52);
+  line-height: 1.6;
+}
+
+.pp-stamp {
+  position: absolute;
+  right: 9%;
+  top: 6.5%;
+  width: 16%;
+  aspect-ratio: 1 / 1.2;
+  background: var(--ac);
+  outline: 3px solid #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  color: #fff;
+  font-size: clamp(7px, 2cqw, 9px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transform: rotate(3deg);
+}
+
+.pp-stamp svg {
+  width: 46%;
+}
+
+.pp-dear {
+  margin-top: calc(30% - 70px);
+  margin-bottom: 0;
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-weight: 600;
+  font-size: clamp(24px, 7cqw, 31px);
+  line-height: 30px;
+  color: #1d2433;
+}
+
+.pp-msg {
+  all: unset;
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0;
+  font-family: 'Caveat', 'Segoe Print', cursive;
+  font-weight: 500;
+  font-size: clamp(20px, 5.8cqw, 25.5px);
+  line-height: 30px;
+  color: #1d2433;
+  resize: none;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
+.pp-msg::placeholder {
+  color: rgba(29, 36, 51, 0.36);
+}
+
+.pp-msg:focus-visible {
+  outline: none;
+}
+
+.pp-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.pp-in {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border-bottom: 1.5px dashed rgba(29, 36, 51, 0.25);
+  font-size: max(1rem, 16px);
+  color: #1d2433;
+  padding: 0 2px;
+  transition: border-color 0.2s;
+}
+
+.pp-in::placeholder {
+  color: rgba(29, 36, 51, 0.42);
+}
+
+.pp-in:focus {
+  border-bottom-color: var(--ac);
+}
+
+.pp-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
 }
 
-.contact-email-link {
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 2vw, 1.625rem);
-  font-weight: 600;
-  color: #FF85A2;
-  overflow-wrap: anywhere;
-  min-height: 44px;
+.pp-err {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ac);
+  min-height: 1em;
+}
+
+.pp-send {
+  all: unset;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px 0 16px;
+  border-radius: 999px;
+  background: linear-gradient(125deg, #02060E 0%, #6D0220 40%, #C50337 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px -8px rgba(197, 3, 55, 0.65);
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.2s;
 }
 
-.contact-copy-status {
-  min-height: 1.25rem;
-  font-size: 0.8125rem;
-  color: #FF85A2;
+.pp-send svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
-.contact-socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+.pp-send:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 3px;
 }
 
-.contact-card {
-  border-radius: 36px;
-  border: 1.5px solid rgba(244, 239, 233, 0.24);
-  padding: 1.5rem;
-  background: linear-gradient(155deg, rgba(197, 3, 55, 0.14) 0%, rgba(10, 15, 26, 0.9) 55%, #02060E 100%);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.contact-form__honeypot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.contact-form__footer {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.contact-form__submit:disabled {
+.pp-send:disabled {
   opacity: 0.65;
   cursor: wait;
 }
 
-.form-status {
-  min-height: 1.25rem;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  color: #F4EFE9;
+@media (hover: hover) and (pointer: fine) {
+  .pp-send:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+
+  .pp-send:hover svg {
+    transform: translate(3px, -3px) rotate(-6deg);
+  }
 }
 
-.form-status.is-error {
+.pp-sent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 10%;
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(197, 3, 55, 0.18) 0%, #070B16 50%, #02060E 100%);
+  color: #F4EFE9;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(197, 3, 55, 0.45),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+  animation: ppIn 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+@keyframes ppIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+}
+
+.pp-sent h3 {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+  font-size: clamp(30px, 9cqw, 42px);
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.pp-sent p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(244, 239, 233, 0.78);
+  max-width: 30ch;
+}
+
+.pp-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.pp-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF6B8E;
+  opacity: 0.25;
+  animation: ppDot 1.4s ease-in-out infinite;
+}
+
+.pp-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.pp-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes ppDot {
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.pp-send-methods {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(244, 239, 233, 0.14);
+}
+
+.pp-send-methods__label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
   color: #FF85A2;
 }
 
-.form-status.is-success {
-  color: #7DD3C0;
+.pp-send-methods__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pp-method-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 239, 233, 0.35);
+  background: rgba(2, 6, 14, 0.72);
+  color: #F4EFE9;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.pp-method-btn--primary {
+  border-color: rgba(244, 239, 233, 0.45);
+  background: linear-gradient(125deg, #02060E 0%, #6D0220 40%, #C50337 100%);
+  color: #FFFFFF;
+}
+
+.pp-method-btn:focus-visible {
+  outline: 2px solid #FF6B8E;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pp-method-btn:hover {
+    border-color: #C50337;
+    background-color: rgba(197, 3, 55, 0.24);
+    transform: translateY(-1px);
+  }
+}
+
+.pp-again {
+  cursor: pointer;
+  margin-top: 6px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 239, 233, 0.55);
+  color: #F4EFE9;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.pp-again:focus-visible {
+  outline: 2px solid #FF6B8E;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pp-again:hover {
+    border-color: #C50337;
+    background-color: rgba(197, 3, 55, 0.2);
+  }
 }
 
 @media (min-width: 640px) {
   .contact-section {
-    padding: 6rem 2rem 5rem;
-  }
-
-  .contact-card {
-    border-radius: 44px;
-    padding: 2rem;
+    padding: 6rem 2rem 5.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .contact-section {
-    padding: 7rem 2.5rem 5.5rem;
-  }
-
-  .contact-grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 4rem;
-    align-items: start;
+    padding: 7rem 2.5rem 6rem;
   }
 }
 
